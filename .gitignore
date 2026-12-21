@@ -1,0 +1,17 @@
+# Build outputs
+target/
+android/build/
+android/RustyDoc.apk
+
+# Never commit packaged builds
+*.apk
+*.exe
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local logs
+*.log
