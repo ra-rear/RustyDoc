@@ -75,6 +75,8 @@
       xlsx: "Spreadsheet",
       pptx: "Presentation",
       zip: "ZIP archive",
+      archive: "Archive",
+      epub: "EPUB book",
       image: "Image",
       pdf: "PDF",
       video: "Video",
@@ -90,6 +92,8 @@
       case "video": return "i-video";
       case "audio": return "i-music";
       case "zip": return "i-zip";
+      case "archive": return "i-zip";
+      case "epub": return "i-doc";
       case "docx": return "i-doc";
       case "xlsx": return "i-sheet";
       case "pptx": return "i-slides";
@@ -102,7 +106,8 @@
     if (e === "pdf") return "i-pdf";
     if (/^(mp4|mkv|webm|mov)$/.test(e)) return "i-video";
     if (/^(mp3|m4a|flac|wav|ogg)$/.test(e)) return "i-music";
-    if (e === "zip") return "i-zip";
+    if (e === "zip" || e === "7z" || e === "rar" || e === "tar" || e === "tgz" || e === "gz") return "i-zip";
+    if (e === "epub") return "i-doc";
     if (/^(md|markdown|txt)$/.test(e)) return "i-text";
     return "i-file";
   }
@@ -456,7 +461,7 @@
   }
 
   function openZipEntry(name) {
-    const raw = call("extractZip", S.doc.path, name);
+    const raw = call("extractArchive", S.doc.path, name) || call("extractZip", S.doc.path, name);
     if (!raw) return toast("Could not extract this entry");
     let doc;
     try {

@@ -416,8 +416,13 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String extractZip(String zipPath, String entry) {
-            File dir = new File(getCacheDir(), "zip");
-            String out = Core.zipExtract(zipPath, entry, dir.getAbsolutePath());
+            return extractArchive(zipPath, entry);
+        }
+
+        @JavascriptInterface
+        public String extractArchive(String archivePath, String entry) {
+            File dir = new File(getCacheDir(), "archive");
+            String out = Core.archiveExtract(archivePath, entry, dir.getAbsolutePath());
             if (out == null || out.isEmpty()) return "{\"kind\":\"unknown\"}";
             File f = new File(out);
             return processFile(f, f.getName(), null).toString();
