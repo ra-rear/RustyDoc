@@ -69,7 +69,8 @@ pub extern "system" fn Java_com_rustydoc_Core_nativePdfText(
     path: JString,
 ) -> jstring {
     let path: String = env.get_string(&path).map(|s| s.into()).unwrap_or_default();
-    let out = crate::pdftext::extract_text(&path).unwrap_or_default();
+    let pages = crate::pdftext::extract_pages(&path);
+    let out = serde_json::to_string(&pages).unwrap_or_else(|_| "[]".into());
     env.new_string(out)
         .map(|s| s.into_raw())
         .unwrap_or(std::ptr::null_mut())

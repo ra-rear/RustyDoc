@@ -198,7 +198,7 @@ fn extract_html_body(html: &str) -> String {
 fn sanitize_html_fragment(input: &str) -> String {
     // Lightweight sanitizer: drop script/style blocks and on* attributes/javascript: URLs.
     let mut out = String::new();
-    let mut lower = input.to_ascii_lowercase();
+    let lower = input.to_ascii_lowercase();
     let mut i = 0;
     while i < input.len() {
         let rest = &lower[i..];
@@ -632,12 +632,12 @@ pub fn extract_7z_entry(archive_path: &str, entry_name: &str, out_dir: &str) -> 
     let wanted = entry_name.to_string();
     reader.for_each_entries(|entry, reader| {
         if entry.name() == wanted && !entry.is_directory() {
-            let mut out = File::create(&target_path).map_err(|e| e.to_string())?;
-            std::io::copy(reader, &mut out).map_err(|e| e.to_string())?;
+            let mut out = File::create(&target_path)?;
+            std::io::copy(reader, &mut out)?;
             found = true;
         } else {
             // skip
-            std::io::copy(reader, &mut std::io::sink()).map_err(|e| e.to_string())?;
+            std::io::copy(reader, &mut std::io::sink())?;
         }
         Ok(!found) // continue while not found
     }).map_err(|e| e.to_string())?;
