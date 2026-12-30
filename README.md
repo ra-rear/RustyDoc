@@ -17,9 +17,9 @@ and a tiny **Java/WebView shell**. No Gradle, no Flutter, no AndroidX.
 
 ## Features
 
-- Opens PDF, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), plain text, code,
-  JSON, Markdown, HTML, images, video, audio and ZIP archives
-- Browse ZIP entries and open any entry in its own viewer, without unzipping
+- Opens PDF, EPUB, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), plain text, code,
+  JSON, Markdown, HTML, images, video, audio and archives (ZIP, 7z, TAR, TGZ/TAR.GZ)
+- Browse archive entries and open any entry in its own viewer, without unpacking the whole archive
 - Find in text and in PDFs (pdf.js text layer, highlights, previous/next match)
 - Recent files, night mode, file info, share, light/dark theme
 - Zero permissions: files arrive through the Storage Access Framework and

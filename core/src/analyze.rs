@@ -118,6 +118,37 @@ pub fn analyze(path: &str) -> Value {
             out["kind"] = json!("zip");
             out["entries"] = Value::Array(office::zip_entries(p));
         }
+        "epub" => {
+            out["kind"] = json!("epub");
+            out["html"] = json!(office::epub_html(p)
+                .unwrap_or_else(|e| format!("<p class='err'>{}</p>", office::html_escape(&e))));
+        }
+        "tar" => {
+            out["kind"] = json!("archive");
+            out["archiveType"] = json!("tar");
+            out["entries"] = Value::Array(office::tar_entries(p));
+        }
+        "tgz" => {
+            out["kind"] = json!("archive");
+            out["archiveType"] = json!("tgz");
+            out["entries"] = Value::Array(office::tar_entries(p));
+        }
+        "gz" if name.to_ascii_lowercase().ends_with(".tar.gz") => {
+            out["kind"] = json!("archive");
+            out["archiveType"] = json!("tar.gz");
+            out["entries"] = Value::Array(office::tar_entries(p));
+        }
+        "7z" => {
+            out["kind"] = json!("archive");
+            out["archiveType"] = json!("7z");
+            out["entries"] = Value::Array(office::sevenz_entries(p));
+        }
+        "rar" => {
+            out["kind"] = json!("archive");
+            out["archiveType"] = json!("rar");
+            out["error"] = json!("RAR extraction is not supported in this lightweight build yet.");
+            out["entries"] = json!([]);
+        }
         "docx" | "docm" | "dotx" => {
             out["kind"] = json!("docx");
             out["html"] = json!(office::docx_html(p)
